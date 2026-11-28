@@ -1,0 +1,22 @@
+# GitHub language stats (linguist): count the RTL and Python, not the bitstream or tool reports.
+
+# Gowin bitstream: binary, generated (not F# source)
+*.fs        binary linguist-generated linguist-vendored
+
+# Gowin EDA reports and saved board logs
+results/**  linguist-generated linguist-documentation
+*.rpt.html  linguist-generated
+*_tr_*.html linguist-generated
+*.tr.html   linguist-generated
+
+# Perplexity logs and result JSON
+sw/ppl_*.log  linguist-generated
+sw/ppl_*.json linguist-generated
+
+# Gowin project files
+*.gprj      linguist-generated
+gowin/*.json linguist-generated
+
+# HDL
+*.v         linguist-language=Verilog
+*.sv        linguist-language=SystemVerilog
