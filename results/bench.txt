@@ -1,0 +1,9 @@
+blocks per core: 262144  (16777216 values, 33554432 B FP16 / 9437184 B compressed)
+compressor  : 16777216 values in 16777341 clocks = 1.0000 values/clk = 27.00 Mvalues/s at 27 MHz (54.0 MB/s FP16)
+              input held off (tready low): 0 clocks
+decompressor: 16777216 values in 16777236 clocks = 1.0000 values/clk = 27.00 Mvalues/s at 27 MHz (54.0 MB/s FP16)
+              input buffer full (normal: it needs only 9 words per 64 clocks): 14417810 clocks
+compressor output   checksum 26ffde00 95612200  model 26ffde00 95612200  match
+decompressor output checksum e06c1536 f807309c  model e06c1536 f807309c  match
+host wall time 626.5 ms for a 621.4 ms run at 27 MHz (+ about 4 ms UART report and USB latency)
+PASS

@@ -1,0 +1,4 @@
+# Host tools: sw/scale_calculator.py, sw/nanokv_uart.py, sw/hw_probe.py, sw/diag_decomp.py, sim/ Python helpers
+# pip install -r sw/requirements.txt
+numpy>=1.26
+pyserial>=3.5

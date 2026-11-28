@@ -1,0 +1,11 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   8%|▊         | 23/290 [00:00<00:01, 170.24it/s]Loading weights:  14%|█▍        | 41/290 [00:00<00:01, 150.79it/s]Loading weights:  20%|██        | 59/290 [00:00<00:01, 148.56it/s]Loading weights:  26%|██▌       | 74/290 [00:00<00:01, 148.20it/s]Loading weights:  32%|███▏      | 93/290 [00:00<00:01, 145.36it/s]Loading weights:  41%|████      | 119/290 [00:00<00:01, 159.75it/s]Loading weights:  47%|████▋     | 135/290 [00:00<00:00, 158.51it/s]Loading weights:  53%|█████▎    | 153/290 [00:00<00:00, 155.60it/s]Loading weights:  58%|█████▊    | 169/290 [00:01<00:00, 153.83it/s]Loading weights:  65%|██████▍   | 188/290 [00:01<00:00, 151.44it/s]Loading weights:  70%|███████   | 204/290 [00:01<00:00, 153.11it/s]Loading weights:  78%|███████▊  | 226/290 [00:01<00:00, 167.14it/s]Loading weights:  84%|████████▍ | 243/290 [00:01<00:00, 152.04it/s]Loading weights:  91%|█████████ | 263/290 [00:01<00:00, 153.50it/s]Loading weights:  96%|█████████▌| 279/290 [00:01<00:00, 152.60it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 159.39it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+Qwen/Qwen2.5-0.5B: 24 layers, 2 KV heads, head_dim 64, torch.float16, cuda; WikiText-2 test = 299078 tokens, ctx 2048
+  fp16         ppl   12.2291   loss  +0.000%   1.00x   (40 chunks, 209s)
+  asym64_w128  ppl   12.2759   loss  +0.383%   3.07x   (40 chunks, 248s)
+  s4_w128      ppl   12.2492   loss  +0.165%   3.05x   (40 chunks, 247s)
+  k32_w128     ppl   12.2787   loss  +0.406%   2.93x   (40 chunks, 247s)
+  had_w128     ppl   34.4129   loss +181.403%   3.07x   (40 chunks, 249s)
+  s4had_w128   ppl   21.3618   loss +74.681%   3.05x   (40 chunks, 249s)
+  s4k32_w128   ppl   12.2532   loss  +0.198%   2.92x   (40 chunks, 247s)
+  s4k32had_w128 ppl   13.1763   loss  +7.746%   2.92x   (40 chunks, 251s)

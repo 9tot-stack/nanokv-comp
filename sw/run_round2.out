@@ -1,0 +1,9 @@
+=== ppl_qwen2.5-0.5b_screen40b start Sat Nov 28 09:03:26 MPST 2026
+=== ppl_qwen2.5-0.5b_screen40b exit 0 Sat Nov 28 09:17:09 MPST 2026
+=== ppl_llama3.2-1b_screen40b start Sat Nov 28 09:17:09 MPST 2026
+=== ppl_llama3.2-1b_screen40b exit 0 Sat Nov 28 09:46:35 MPST 2026
+=== ppl_qwen2.5-0.5b_s4_w128_full start Sat Nov 28 09:46:35 MPST 2026
+=== ppl_qwen2.5-0.5b_s4_w128_full exit 0 Sat Nov 28 10:02:23 MPST 2026
+=== ppl_llama3.2-1b_s4_w128_full start Sat Nov 28 10:02:23 MPST 2026
+=== ppl_llama3.2-1b_s4_w128_full exit 0 Sat Nov 28 10:36:33 MPST 2026
+ALLDONE

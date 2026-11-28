@@ -1,0 +1,15 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B",
+ "ctx": 2048,
+ "dtype": "torch.float16",
+ "results": {
+  "asym32": {
+   "ppl": 13.215513872189462,
+   "delta_pct": 1.1110217224506114,
+   "ratio": 3.2,
+   "chunks": 146,
+   "tokens": 298862,
+   "sec": 773.641562461853
+  }
+ }
+}

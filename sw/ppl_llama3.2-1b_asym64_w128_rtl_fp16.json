@@ -1,0 +1,15 @@
+{
+ "model": "meta-llama/Llama-3.2-1B",
+ "ctx": 2048,
+ "dtype": "torch.float16",
+ "results": {
+  "asym64_w128": {
+   "ppl": 9.835737029995295,
+   "delta_pct": 0.8694047288957174,
+   "ratio": 3.065868263473054,
+   "chunks": 141,
+   "tokens": 288627,
+   "sec": 2013.486068725586
+  }
+ }
+}

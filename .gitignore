@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+.venv*/
+venv/
+
+# Simulation build output (make in sim/)
+sim/build/
+sim/obj_dir/
+sim/obj_trace/
+sim/wave.vcd
+sim/*.vcd
+
+# Gowin build output (the shipped bitstream gowin/nanokvCache.fs stays tracked)
+gowin/impl/
+gowin/*.gprj.user
+impl/
+
+# Generated KV-cache data: regenerate with sw/scale_calculator.py gen / compress
+*.f16
+*.nkv
+*.nkv.json
+*.f16.json
+*.bin
+*.hex
+
+# Local archive of old scripts and test data, kept on the development PC only
+_archive/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
