@@ -1,4 +1,4 @@
-# NanoKV-Comp: INT4 KV-cache compression IP for the Tang Nano 9K
+# NanoKV-Comp: INT4 KV-cache compression IP - 3.05x, 0.17% loss
 
 NanoKV-Comp is a standalone memory-bandwidth saver. It stores the KV cache as zero-point INT4:
 one FP16 scale and one FP16 zero-point per 64 values (4.5 bit/value, **3.56x** smaller than FP16).
