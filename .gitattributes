@@ -17,6 +17,6 @@ sw/ppl_*.json linguist-generated
 *.gprj      linguist-generated
 gowin/*.json linguist-generated
 
-# HDL
-*.v         linguist-language=Verilog
+# HDL (all RTL is SystemVerilog, including the .v files)
+*.v         linguist-language=SystemVerilog
 *.sv        linguist-language=SystemVerilog
