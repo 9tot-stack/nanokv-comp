@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" font-family="Segoe UI, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="760" fill="#ffffff"/>
+  <text x="640" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">NanoKV-Comp: INT4 KV-cache compression IP on a Tang Nano 9K</text>
+
+  <!-- ================= HOST ================= -->
+  <rect x="20" y="70" width="380" height="560" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="40" y="100" font-size="18" font-weight="700" fill="#1e3a8a">Host PC (Python)</text>
+
+  <rect x="40" y="118" width="340" height="92" rx="8" fill="#fff" stroke="#93c5fd"/>
+  <text x="56" y="142" font-size="15" font-weight="700" fill="#0f172a" font-family="Consolas, monospace">scale_calculator.py</text>
+  <text x="56" y="164" font-size="13" fill="#334155">golden model (bit-exact with the RTL)</text>
+  <text x="56" y="183" font-size="13" fill="#334155">compress: FP16 cache → .nkv frames</text>
+  <text x="56" y="202" font-size="13" fill="#334155">+ .sink.f16 + .win.f16</text>
+
+  <rect x="40" y="228" width="340" height="102" rx="8" fill="#fff" stroke="#93c5fd"/>
+  <text x="56" y="252" font-size="15" font-weight="700" fill="#0f172a" font-family="Consolas, monospace">nanokv_uart.py</text>
+  <text x="56" y="274" font-size="13" fill="#334155">streams frames, checks every byte</text>
+  <text x="56" y="293" font-size="13" fill="#334155">--rebuild: board output + sinks + window</text>
+  <text x="56" y="312" font-size="13" fill="#334155">bench: on-chip throughput report</text>
+
+  <text x="40" y="360" font-size="13" font-weight="700" fill="#1e3a8a">KV cache layout per layer / head (s4_w128)</text>
+  <rect x="40" y="370" width="54" height="40" fill="#fdba74" stroke="#c2410c"/>
+  <rect x="94" y="370" width="190" height="40" fill="#86efac" stroke="#15803d"/>
+  <rect x="284" y="370" width="96" height="40" fill="#fdba74" stroke="#c2410c"/>
+  <text x="67" y="395" text-anchor="middle" font-size="12" fill="#0f172a">4 sinks</text>
+  <text x="189" y="388" text-anchor="middle" font-size="12" fill="#0f172a">compressed INT4</text>
+  <text x="189" y="403" text-anchor="middle" font-size="11" fill="#14532d">64-value blocks, 36 B each</text>
+  <text x="332" y="388" text-anchor="middle" font-size="12" fill="#0f172a">newest 128</text>
+  <text x="332" y="403" text-anchor="middle" font-size="11" fill="#7c2d12">tokens</text>
+  <text x="40" y="430" font-size="12" fill="#475569">orange = FP16, kept on the host · green = goes through the IP</text>
+
+  <rect x="40" y="452" width="340" height="92" rx="8" fill="#fff" stroke="#93c5fd" stroke-dasharray="6 4"/>
+  <text x="56" y="476" font-size="15" font-weight="700" fill="#0f172a" font-family="Consolas, monospace">kv_ppl_eval.py</text>
+  <text x="300" y="476" font-size="11" fill="#64748b">offline, GPU</text>
+  <text x="56" y="498" font-size="13" fill="#334155">WikiText-2 perplexity, same quantizer</text>
+  <text x="56" y="517" font-size="13" fill="#334155">Qwen2.5-0.5B +0.167% · Llama 3.2 1B +0.192%</text>
+  <text x="56" y="536" font-size="12" fill="#64748b">not connected to the board</text>
+
+  <text x="40" y="580" font-size="12" fill="#475569">Every reply from the board is compared bit for bit</text>
+  <text x="40" y="598" font-size="12" fill="#475569">with the Python model.</text>
+
+  <!-- ================= UART ================= -->
+  <rect x="440" y="150" width="150" height="330" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="515" y="185" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">USB-UART</text>
+  <text x="515" y="207" text-anchor="middle" font-size="13" fill="#334155">BL702 bridge</text>
+  <text x="515" y="300" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">115200 8N1</text>
+  <text x="515" y="322" text-anchor="middle" font-size="12" fill="#334155">≈11.5 kB/s each way</text>
+  <text x="515" y="340" text-anchor="middle" font-size="12" fill="#334155">≤ 2 frames in flight</text>
+  <text x="515" y="380" text-anchor="middle" font-size="11" fill="#64748b">stands in for the</text>
+  <text x="515" y="395" text-anchor="middle" font-size="11" fill="#64748b">PSRAM / DMA stream</text>
+
+  <line x1="380" y1="258" x2="438" y2="258" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="409" y="250" text-anchor="middle" font-size="11" fill="#334155">TX</text>
+  <line x1="440" y1="304" x2="382" y2="304" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="409" y="322" text-anchor="middle" font-size="11" fill="#334155">RX</text>
+
+  <!-- ================= FPGA ================= -->
+  <rect x="630" y="70" width="630" height="560" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="650" y="100" font-size="18" font-weight="700" fill="#14532d">FPGA: Tang Nano 9K (GW1NR-9C), 27 MHz</text>
+  <text x="1240" y="100" text-anchor="end" font-size="14" fill="#14532d" font-family="Consolas, monospace">nanokv_top.v</text>
+
+  <rect x="650" y="140" width="120" height="44" rx="8" fill="#fff" stroke="#86efac"/>
+  <text x="710" y="167" text-anchor="middle" font-size="14" font-family="Consolas, monospace" fill="#0f172a">uart_rx.v</text>
+  <rect x="820" y="140" width="250" height="44" rx="8" fill="#fff" stroke="#86efac"/>
+  <text x="945" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">input packer</text>
+  <text x="945" y="176" text-anchor="middle" font-size="12" fill="#334155">bytes → 16-bit / 32-bit AXI-Stream words</text>
+  <line x1="590" y1="162" x2="648" y2="162" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="770" y1="162" x2="818" y2="162" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <!-- cores -->
+  <rect x="650" y="232" width="275" height="128" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="664" y="256" font-size="14" font-weight="700" font-family="Consolas, monospace" fill="#0f172a">kv_cache_compressor.v</text>
+  <text x="664" y="279" font-size="14" font-weight="700" fill="#14532d">FP16 → INT4</text>
+  <text x="664" y="299" font-size="12" fill="#334155">min/max · scale = (max−min)/15</text>
+  <text x="664" y="316" font-size="12" fill="#334155">15-threshold quantizer, no divider</text>
+  <text x="664" y="333" font-size="12" fill="#334155">AXI-S 16b in → 32b out</text>
+  <text x="664" y="351" font-size="12" font-weight="700" fill="#14532d">1.0 value/clk</text>
+
+  <rect x="965" y="232" width="275" height="128" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="979" y="256" font-size="14" font-weight="700" font-family="Consolas, monospace" fill="#0f172a">kv_cache_decompressor.v</text>
+  <text x="979" y="279" font-size="14" font-weight="700" fill="#14532d">INT4 → FP16</text>
+  <text x="979" y="299" font-size="12" fill="#334155">y = q·scale + zp, one RNE rounding</text>
+  <text x="979" y="316" font-size="12" fill="#334155">11-stage pipeline, saturating</text>
+  <text x="979" y="333" font-size="12" fill="#334155">AXI-S 32b in → 16b out</text>
+  <text x="979" y="351" font-size="12" font-weight="700" fill="#14532d">1.0 value/clk</text>
+
+  <line x1="890" y1="184" x2="800" y2="230" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="790" y="208" text-anchor="end" font-size="11" fill="#334155">compress mode: 64 × FP16</text>
+  <line x1="1000" y1="184" x2="1090" y2="230" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="1056" y="208" font-size="11" fill="#334155">decompress mode: 36 B frame</text>
+
+  <line x1="925" y1="296" x2="963" y2="296" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ag)"/>
+  <text x="944" y="380" text-anchor="middle" font-size="11" fill="#64748b">chained only in simulation (make run)</text>
+
+  <rect x="820" y="410" width="250" height="44" rx="8" fill="#fff" stroke="#86efac"/>
+  <text x="945" y="430" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">output serializer</text>
+  <text x="945" y="446" text-anchor="middle" font-size="12" fill="#334155">AXI-Stream words → bytes</text>
+  <line x1="800" y1="360" x2="890" y2="408" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="800" y="398" text-anchor="end" font-size="11" fill="#334155">36 B frame</text>
+  <line x1="1090" y1="360" x2="1000" y2="408" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="1062" y="398" font-size="11" fill="#334155">64 × FP16 = 128 B</text>
+
+  <rect x="650" y="410" width="120" height="44" rx="8" fill="#fff" stroke="#86efac"/>
+  <text x="710" y="437" text-anchor="middle" font-size="14" font-family="Consolas, monospace" fill="#0f172a">uart_tx.v</text>
+  <line x1="820" y1="432" x2="772" y2="432" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="650" y1="432" x2="592" y2="432" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <rect x="650" y="484" width="290" height="64" rx="8" fill="#fff" stroke="#86efac"/>
+  <text x="664" y="506" font-size="13" font-weight="700" fill="#0f172a">bench generators (mode 3)</text>
+  <text x="664" y="524" font-size="12" fill="#334155">feed both cores at full clock rate,</text>
+  <text x="664" y="540" font-size="12" fill="#334155">return clock counts + checksums</text>
+
+  <rect x="960" y="484" width="280" height="64" rx="8" fill="#fff" stroke="#86efac"/>
+  <text x="974" y="506" font-size="13" font-weight="700" fill="#0f172a">mode button + 6 LEDs</text>
+  <text x="974" y="524" font-size="12" fill="#334155">decompress → compress → echo → bench</text>
+  <text x="974" y="540" font-size="12" fill="#334155">LEDs: mode, frame / UART errors, activity</text>
+
+  <text x="650" y="580" font-size="12" fill="#14532d">Gowin P&amp;R: 3,379 / 8,640 logic (40%), 2 BSRAM, 0 DSP</text>
+  <text x="650" y="598" font-size="12" fill="#14532d">Fmax 38.1 MHz against the 27 MHz constraint, no violations</text>
+
+  <!-- ================= KEY NUMBERS ================= -->
+  <g font-size="15" text-anchor="middle">
+    <rect x="20"  y="656" width="236" height="76" rx="10" fill="#0f172a"/>
+    <text x="138" y="688" fill="#fff" font-size="24" font-weight="700">3.05x</text>
+    <text x="138" y="714" fill="#cbd5e1" font-size="13">smaller KV cache at 2K context</text>
+    <rect x="268" y="656" width="236" height="76" rx="10" fill="#0f172a"/>
+    <text x="386" y="688" fill="#fff" font-size="24" font-weight="700">+0.167%</text>
+    <text x="386" y="714" fill="#cbd5e1" font-size="13">perplexity, Qwen2.5-0.5B</text>
+    <rect x="516" y="656" width="236" height="76" rx="10" fill="#0f172a"/>
+    <text x="634" y="688" fill="#fff" font-size="24" font-weight="700">1.0 value/clk</text>
+    <text x="634" y="714" fill="#cbd5e1" font-size="13">both cores, measured on board</text>
+    <rect x="764" y="656" width="236" height="76" rx="10" fill="#0f172a"/>
+    <text x="882" y="688" fill="#fff" font-size="24" font-weight="700">27 MHz</text>
+    <text x="882" y="714" fill="#cbd5e1" font-size="13">board clock, 54 MB/s FP16 out</text>
+    <rect x="1012" y="656" width="248" height="76" rx="10" fill="#0f172a"/>
+    <text x="1136" y="688" fill="#fff" font-size="24" font-weight="700">38.1 MHz</text>
+    <text x="1136" y="714" fill="#cbd5e1" font-size="13">Fmax (Gowin, slow corner)</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3MzcyNjI5NS0wMDUzLTQ0MDAtOGM0ZC0xNTAwYTM1NjA2YzAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaF9X/KVl+7JzPibhMM8E1OgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyMWQwOTE3OS0wYjNlLTQ4YmYtODRkOS05NzljMWQyOGYzZmVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoZNnkSCSdamjAFqhozuxqPwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggT6D5Lm2FLEBUACS8fnuKykHwuRCHi6MoeOU/xZuV/oakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLqkqc7yV8QpaLRFtNZhBToAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICt+fxUikDSCmdmh0Cm22qUFisjXLAfsg8moouj9iCmSZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GS4lZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjczNzI2Mjk1LTAwNTMtNDQwMC04YzRkLTE1MDBhMzU2MDZjMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjQzOGFhNmU3LWU3YmItNDhiNS1iZjU2LTgzYWM0NTU3ZjFiOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBPoPkubYUsQFQAJLx+e4rKQfC5EIeLoyh45T/Fm5X+hqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggDY93HQrbo8dWVLt7re1N5AJhxwQYj0Z8bOOOzdtkWveiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggOYKwVZlAep64W/kKGyLaeXk2wAaQK4Aq3pvfrOR4AWJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPNMh/Hk085wuCnphZeXHDxjycpNVnsNpJv+erNkzzxH8z1eBf8+GHFgWNQCSDULFRaX4aJyIzUagAeDGHM0w8M=</c2pa:manifest></metadata></svg>

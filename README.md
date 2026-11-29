@@ -1,5 +1,22 @@
 # NanoKV-Comp: INT4 KV-cache compression
 
+![NanoKV-Comp block diagram](docs/block_diagram.svg)
+
+## Results at a glance
+
+| | Result | Evidence |
+|---|---|---|
+| Compression | **3.05x** smaller KV cache at 2K context (3.56x on the INT4 part, 3.29x at 4K) | `sw/PPL_RESULTS.md` |
+| Accuracy (WikiText-2, full test set) | **+0.167%** perplexity on Qwen2.5-0.5B, **+0.192%** on Llama 3.2 1B | `sw/ppl_*_s4_w128_full.json` |
+| Throughput on the board | **1.0000 value/clk** for both cores, 27 Mvalues/s, 54 MB/s FP16 at 27 MHz | `results/bench.txt` |
+| Bit-exactness on the board | decompress 368,640 B -> 1,310,720 B and compress 200 frames, **0 mismatching bytes**; rebuilt cache identical to the Python model | `results/decompress.txt`, `results/compress.txt` |
+| Timing (Gowin, slow corner) | **Fmax 38.1 MHz** against 27 MHz, worst setup slack +10.8 ns, no violations | `results/nanokvCache_tr_content.html` |
+| Area (whole demo top) | 3,379 / 8,640 logic (40%), 2 BSRAM, no DSP | `results/nanokvCache.rpt.html` |
+| Reproducible | prebuilt bitstream, portable Gowin project (rebuilds the identical bitstream), pinned Python env | `gowin/`, `TOOLS.md` |
+
+Scheme `s4_w128`: zero-point INT4 in 64-value blocks in hardware; the first 4 tokens (attention sinks) and the
+newest 128 tokens stay FP16 on the host.
+
 NanoKV-Comp is a standalone memory-bandwidth saver. It stores the KV cache as zero-point INT4:
 one FP16 scale and one FP16 zero-point per 64 values (4.5 bit/value, **3.56x** smaller than FP16).
 It expands the cache back to FP16 at one value per clock on the way to the NPU. The first 4 tokens (attention sinks)
@@ -30,6 +47,7 @@ Target: Sipeed Tang Nano 9K, Gowin **GW1NR-LV9QN88PC6/I5** (8,640 LUT4, 6,480 FF
 | `LICENSE` | Apache License 2.0 |
 | `TOOLS.md` | Tool and package versions behind the results, Windows/WSL notes, Hugging Face access |
 | `sw/requirements.txt`, `sw/requirements-ppl.txt` | Python packages for the host tools, and the pinned set for the perplexity eval |
+| `docs/block_diagram.svg`, `.png` | Block diagram (host, UART, FPGA) |
 | `DESIGN.md` | Data format, why the FP16 window stays on the host, datapaths, resources, verification |
 | `legacy/sym32/` | The previous symmetric 32-value RTL and host tools (the version that ran on the board first) |
 | `gowin/` | Gowin EDA project (original + portable `.gprj`) and the prebuilt bitstream `nanokvCache.fs` that ran on the board (see `gowin/README.md`) |
