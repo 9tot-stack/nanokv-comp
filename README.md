@@ -2,6 +2,11 @@
 
 ![NanoKV-Comp block diagram](docs/block_diagram.svg)
 
+cd sim && make
+cd ../sw && python3 scale_calculator.py gen kv.f16
+python3 scale_calculator.py compress kv.f16 kv.nkv --ref kv_rec.f16
+python3 nanokv_uart.py decompress kv.nkv kv_board.f16 --port COM5 --rebuild kv_board_full.f16
+python3 nanokv_uart.py bench --port COM5 --units 256
 ## Results at a glance
 
 | | Result | Evidence |
